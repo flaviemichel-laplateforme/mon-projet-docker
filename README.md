@@ -1,10 +1,8 @@
-Markdown
+﻿# 🐳 Projet : Welcome to Docker - Part 1
 
-# 🐳 Projet : Welcome to Docker - Part 1
-
-**Auteur :** [MICHEL Flavie]  
+**Auteur :** MICHEL Flavie  
 **Formation :** La Plateforme  
-[cite_start]**Objectif :** Découverte des commandes de base de Docker et manipulation de conteneurs[cite: 230, 299].
+**Objectif :** Découverte des commandes de base de Docker et manipulation de conteneurs.
 
 ---
 
@@ -12,99 +10,107 @@ Markdown
 
 Pour s'assurer que Docker est bien installé et fonctionnel, voici la version actuelle :
 
-> [cite_start]**Correction de l'erreur du support :** Le document propose `docker-version`[cite: 253, 296, 297]. La commande professionnelle correcte exige un espace et des tirets.
+> **Correction de l'erreur du support :** Le document propose `docker-version`. La commande professionnelle correcte exige un espace et des tirets.
 
-```bash
+`ash
 docker --version
+`
 
-Explication : Cette commande retourne la version exacte du client et du daemon Docker installés sur la machine.
-🔍 2. Les Commandes de base
+**Explication :** Cette commande retourne la version exacte du client et du daemon Docker installés sur la machine.
+
+---
+
+## 🔍 2. Les Commandes de base
 
 Exploration de l'environnement Docker via le terminal.
-Informations globales
-Bash
 
+**Informations globales :**
+`ash
 docker info
+`
 
-Lister les conteneurs actifs
-Bash
-
+**Lister les conteneurs actifs :**
+`ash
 docker ps
+`
 
-Lister les images locales
-Bash
-
+**Lister les images locales :**
+`ash
 docker images
+`
 
-🚀 3. Pull et Run du conteneur "Welcome to Docker"
-Récupération de l'image
+---
+
+## 🚀 3. Pull et Run du conteneur "Welcome to Docker"
+
+**Récupération de l'image :**
 
 Téléchargement de l'image officielle demandée pour le Job 01.
-Bash
-
+`ash
 docker pull docker/welcome-to-docker
+`
 
-Lancement du conteneur
+**Lancement du conteneur :**
 
-    Correction de l'erreur du support : La syntaxe --rm-p est incorrecte. Il faut un espace entre l'argument de suppression automatique et l'argument de port.
+> **Correction de l'erreur du support :** La syntaxe `--rm-p` est incorrecte. Il faut un espace entre l'argument de suppression automatique et l'argument de port.
 
-Bash
-
+`ash
 docker run -it --rm -p 8080:80 docker/welcome-to-docker
+`
 
-Explication : L'option -p 8080:80 mappe le port 8080 de l'hôte vers le port 80 du conteneur. L'option --rm détruira le conteneur automatiquement à son arrêt.
-Accès au conteneur via le navigateur
+**Explication :** L'option `-p 8080:80` mappe le port 8080 de l'hôte vers le port 80 du conteneur. L'option `--rm` détruira le conteneur automatiquement à son arrêt.
 
-Accès réussi via l'URL http://localhost:8080.
-🧹 4. Commandes d'arrêt et de nettoyage
-Arrêter le conteneur
-Bash
+**Accès au conteneur via le navigateur :**
+Accès réussi via l'URL [http://localhost:8080](http://localhost:8080).
 
+---
+
+## 🧹 4. Commandes d'arrêt et de nettoyage
+
+**Arrêter le conteneur :**
+`ash
 docker stop <ID_DU_CONTENEUR>
+`
+*(Note : Comme nous avons utilisé l'option `--rm`, le conteneur se supprime automatiquement après l'arrêt).*
 
-(Note : Comme nous avons utilisé l'option --rm, le conteneur se supprime automatiquement après l'arrêt).
-📚 5. Anti-sèche des commandes de suppression demandées
+---
 
-Voici la liste des commandes pour purger l'environnement Docker:
+## 📚 5. Anti-sèche des commandes de suppression
 
-    Un conteneur spécifique : docker rm <ID_CONTENEUR>
+Voici la liste des commandes pour purger l'environnement Docker :
 
-    Plusieurs conteneurs : docker rm <ID_1> <ID_2>
+- **Un conteneur spécifique :** `docker rm <ID_CONTENEUR>`
+- **Plusieurs conteneurs :** `docker rm <ID_1> <ID_2>`
+- **Tous les conteneurs arrêtés :** `docker container prune`
+- **Forcer la suppression d'un conteneur actif :** `docker rm -f <ID_CONTENEUR>`
 
-    Tous les conteneurs arrêtés : docker container prune
+- **Une image spécifique :** `docker rmi <ID_IMAGE>`
+- **Plusieurs images :** `docker rmi <ID_1> <ID_2>`
+- **Toutes les images inutilisées (dangling) :** `docker image prune`
+- **Toutes les images non utilisées par un conteneur :** `docker image prune -a`
+- **Forcer la suppression d'une image :** `docker rmi -f <ID_IMAGE>`
 
-    Forcer la suppression d'un conteneur actif : docker rm -f <ID_CONTENEUR>
-
-    Une image spécifique : docker rmi <ID_IMAGE>
-
-    Plusieurs images : docker rmi <ID_1> <ID_2>
-
-    Toutes les images inutilisées (dangling) : docker image prune
-
-    Toutes les images non utilisées par un conteneur : docker image prune -a
-
-    Forcer la suppression d'une image : docker rmi -f <ID_IMAGE>
+---
 
 ## 🖼️ Captures d'écran (Preuves des manipulations)
 
-**Version de Docker :**
+**Version de Docker :**  
 ![Docker Version](images/docker-version.png)
 
-**Lancement avec -it :**
+**Lancement avec -it :**  
 ![Docker Run It](images/docker-run-it.png)
 
-**Lancement du serveur web sur le port 8080 :**
+**Lancement du serveur web sur le port 8080 :**  
 ![Docker Run Web](images/docker-run--d-p-808080%20mon-image-web.png)
 
-**Vérification du port 8080 :**
+**Vérification du port 8080 :**  
 ![Port 8080](images/port8080.png)
 
-**Vérification IPv4 :**
+**Vérification IPv4 :**  
 ![IPv4 adresse](images/ipv4.png)
 
-**Rendu Texte HTML :**
+**Rendu Texte HTML :**  
 ![Texte HTML](images/texte-html.png)
 
-**Rendu Image (Mario) :**
+**Rendu Image (Mario) :**  
 ![Image Mario](images/image-mario.png)
-```
