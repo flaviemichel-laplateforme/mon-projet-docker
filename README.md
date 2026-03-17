@@ -84,4 +84,27 @@ Voici la liste des commandes pour purger l'environnement Docker:
     Toutes les images non utilisées par un conteneur : docker image prune -a
 
     Forcer la suppression d'une image : docker rmi -f <ID_IMAGE>
+
+## 🖼️ Captures d'écran (Preuves des manipulations)
+
+**Version de Docker :**
+![Docker Version](images/docker-version.png)
+
+**Lancement avec -it :**
+![Docker Run It](images/docker-run-it.png)
+
+**Lancement du serveur web sur le port 8080 :**
+![Docker Run Web](images/docker-run--d-p-808080%20mon-image-web.png)
+
+**Vérification du port 8080 :**
+![Port 8080](images/port8080.png)
+
+**Vérification IPv4 :**
+![IPv4 adresse](images/ipv4.png)
+
+**Rendu Texte HTML :**
+![Texte HTML](images/texte-html.png)
+
+**Rendu Image (Mario) :**
+![Image Mario](images/image-mario.png)
 ```

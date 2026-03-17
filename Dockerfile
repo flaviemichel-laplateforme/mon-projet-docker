@@ -12,4 +12,4 @@ COPY ./index.html /usr/share/nginx/html/index.html
 EXPOSE 80
 
 # Commande de lancement du processus principal
-CMD ["nginx", "-g", "daemon off;"]
+CMD ["nginx", "-g", "daemon off;"] 
